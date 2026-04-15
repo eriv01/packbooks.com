@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>LP Books — +3.000 Audiobooks</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0a0a0a;
+  --bg2:#111111;
+  --bg3:#161616;
+  --gold:#d4a843;
+  --gold2:#f0c96a;
+  --goldd:#a07830;
+  --text:#f5f0e8;
+  --muted:#7a7060;
+  --muted2:#9a8f7a;
+  --card:#141414;
+  --border:rgba(212,168,67,.15);
+  --border2:rgba(212,168,67,.25);
+  --r:14px;
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;width:100%;max-width:100vw;}
+img{display:block;max-width:100%;height:auto;border:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+/* GRAIN */
+.grain{position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:.2}
+
+/* TOP BAR */
+.top-bar{background:linear-gradient(90deg,#1a1200,#2a1f00,#1a1200);border-bottom:1px solid var(--border);padding:11px 16px;text-align:center;font-size:.72rem;font-weight:600;letter-spacing:1.5px;color:var(--gold2);text-transform:uppercase;padding-top:calc(11px + env(safe-area-inset-top,0px));}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:clamp(32px,6vw,56px) clamp(16px,5vw,24px) 24px;text-align:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(212,168,67,.07) 0%,transparent 65%),radial-gradient(ellipse 40% 30% at 80% 85%,rgba(212,168,67,.04) 0%,transparent 60%),var(--bg);z-index:0;}
+.hero-lines{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.hero-lines::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(212,168,67,.03) 40px);mask-image:radial-gradient(ellipse 80% 80% at 50% 20%,black 30%,transparent 80%);}
+.hero-glow{position:absolute;width:min(280px,75vw);height:min(280px,75vw);border-radius:50%;background:radial-gradient(circle,rgba(212,168,67,.1) 0%,transparent 70%);top:-60px;left:50%;transform:translateX(-50%);animation:glow-pulse 5s ease-in-out infinite;z-index:0;}
+@keyframes glow-pulse{0%,100%{opacity:.5;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.12)}}
+
+.secure-tag{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;background:rgba(212,168,67,.08);border:1px solid var(--border);border-radius:100px;padding:6px 14px;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+
+.headline{position:relative;z-index:1;font-family:'Playfair Display',serif;font-size:clamp(1.7rem,6.5vw,3rem);font-weight:900;line-height:1.15;letter-spacing:-.5px;margin-bottom:12px;max-width:min(520px,100%);}
+.headline .hl-gold{color:var(--gold)}
+
+.hero-sub{position:relative;z-index:1;font-size:clamp(.88rem,3vw,.95rem);color:var(--muted2);line-height:1.6;max-width:min(380px,100%);margin-bottom:10px;font-style:italic;}
+
+.offer-date{position:relative;z-index:1;font-size:.68rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:28px;padding:7px 16px;border:1px solid var(--border);border-radius:4px;background:rgba(212,168,67,.04);}
+
+/* MOCKUP SCENE — fan de livros */
+.mockup-scene{position:relative;z-index:1;width:100%;height:clamp(300px,68vw,380px);margin:0 auto clamp(24px,4vw,36px);display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;}
+.fan-wrap{position:relative;width:clamp(160px,44vw,200px);height:clamp(240px,62vw,290px)}
+.fan-card{position:absolute;bottom:0;left:0;width:clamp(148px,41vw,184px);height:clamp(218px,58vw,262px);border-radius:10px;overflow:hidden;border:1px solid rgba(212,168,67,.35);box-shadow:0 14px 45px rgba(0,0,0,.8);transform-origin:bottom center;opacity:0;transform:translateY(140%) rotate(0deg);will-change:transform,opacity;background:#1a1400;}
+.fan-card img{width:100%;height:100%;object-fit:cover;filter:brightness(.85) sepia(.1) contrast(1.05);aspect-ratio:184/262;}
+.fan-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.6) 100%);pointer-events:none}
+.fan-card.animate{animation:fan-rise .8s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes fan-rise{0%{opacity:0;transform:translateY(140%) rotate(var(--rot-start))}55%{opacity:1}100%{opacity:1;transform:translateY(0) rotate(var(--rot-end))}}
+.fan-card:nth-child(1){--rot-start:-42deg;--rot-end:-32deg;z-index:1;animation-delay:.05s}
+.fan-card:nth-child(2){--rot-start:-22deg;--rot-end:-16deg;z-index:2;animation-delay:.16s}
+.fan-card:nth-child(3){--rot-start:-2deg;--rot-end:0deg;z-index:5;animation-delay:.27s;width:clamp(156px,44vw,196px);height:clamp(228px,61vw,278px);left:-6px;border-color:rgba(212,168,67,.6);box-shadow:0 20px 55px rgba(212,168,67,.2);animation:fan-rise .8s cubic-bezier(.16,1,.3,1) .27s forwards,fan-float 4s ease-in-out 1.2s infinite;}
+.fan-card:nth-child(4){--rot-start:18deg;--rot-end:16deg;z-index:2;animation-delay:.38s}
+.fan-card:nth-child(5){--rot-start:38deg;--rot-end:32deg;z-index:1;animation-delay:.49s}
+@keyframes fan-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-7px) rotate(0deg)}}
+.fan-glow{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:220px;height:30px;background:radial-gradient(ellipse,rgba(212,168,67,.35) 0%,transparent 70%);filter:blur(10px);animation:fan-glow-p 4s ease-in-out infinite;pointer-events:none;}
+@keyframes fan-glow-p{0%,100%{opacity:.4;width:180px}50%{opacity:.9;width:240px}}
+
+.cta-btn{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--gold),var(--goldd));color:#0a0a0a;font-family:'DM Sans',sans-serif;font-size:clamp(.92rem,3.3vw,1rem);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:18px clamp(20px,5vw,36px);border-radius:12px;min-height:54px;box-shadow:0 8px 30px rgba(212,168,67,.3);animation:cta-pulse 2.6s ease-in-out infinite;width:100%;max-width:min(360px,100%);touch-action:manipulation;}
+.cta-btn:active{transform:scale(.97)}
+@keyframes cta-pulse{0%,100%{box-shadow:0 8px 30px rgba(212,168,67,.3),0 0 0 0 rgba(212,168,67,.15)}50%{box-shadow:0 8px 40px rgba(212,168,67,.5),0 0 0 12px rgba(212,168,67,0)}}
+.cta-sub{font-size:.7rem;color:var(--muted);margin-top:10px;letter-spacing:.5px;position:relative;z-index:1}
+
+/* TICKER */
+.ticker-x-wrap{position:relative;width:100vw;left:50%;transform:translateX(-50%);height:90px;margin-top:28px;z-index:1;pointer-events:none;overflow:hidden;}
+.ticker-band{position:absolute;left:-60%;width:220%;padding:7px 0;display:flex;overflow:hidden;white-space:nowrap;}
+.ticker-band-1{top:16px;transform:rotate(-6deg);border-top:1px solid rgba(212,168,67,.3);border-bottom:1px solid rgba(212,168,67,.3);background:rgba(212,168,67,.03);}
+.ticker-band-2{top:46px;transform:rotate(6deg);border-top:1px solid rgba(212,168,67,.12);border-bottom:1px solid rgba(212,168,67,.12);}
+.ticker-band .ticker-track{display:flex;width:max-content;flex-shrink:0;will-change:transform}
+.ticker-band-1 .ticker-track{animation:tick-scroll 20s linear infinite}
+.ticker-band-2 .ticker-track{animation:tick-scroll-r 24s linear infinite}
+@keyframes tick-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes tick-scroll-r{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
+.ticker-item{display:inline-flex;align-items:center;gap:8px;padding:0 18px;white-space:nowrap;flex-shrink:0}
+.t-name{font-family:'DM Sans',sans-serif;font-size:clamp(.78rem,2.8vw,.88rem);font-weight:600;color:rgba(212,168,67,.7);letter-spacing:3px;text-transform:uppercase}
+.t-sep{color:rgba(212,168,67,.3);font-size:10px}
+
+/* SOCIAL PROOF */
+.social-proof{background:var(--bg2);padding:16px clamp(12px,4vw,20px);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04)}
+.sp-inner{max-width:480px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,28px);flex-wrap:wrap}
+.sp-item{display:flex;flex-direction:column;align-items:center;gap:2px}
+.sp-num{font-family:'Playfair Display',serif;font-size:clamp(1.1rem,4vw,1.25rem);font-weight:700;color:var(--gold)}
+.sp-label{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.sp-divider{width:1px;height:32px;background:rgba(255,255,255,.07)}
+
+/* SECTIONS */
+section{padding:clamp(44px,8vw,64px) clamp(16px,5vw,20px);position:relative}
+.section-label{font-size:.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,5.5vw,2.2rem);font-weight:900;line-height:1.2;margin-bottom:8px}
+.section-sub{font-size:clamp(.8rem,2.8vw,.86rem);color:var(--muted2);margin-bottom:32px;line-height:1.65;font-style:italic}
+
+/* VANTAGENS */
+.vantagens-section{background:var(--bg)}
+.vantagens-section .inner{max-width:480px;margin:0 auto}
+.vantagem-item{display:flex;gap:clamp(12px,3vw,16px);align-items:flex-start;padding:clamp(14px,3vw,20px) 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.vantagem-item:last-child{border-bottom:none}
+.vantagem-icon{width:clamp(38px,9vw,44px);height:clamp(38px,9vw,44px);border-radius:10px;background:rgba(212,168,67,.08);border:1px solid rgba(212,168,67,.18);display:flex;align-items:center;justify-content:center;font-size:clamp(16px,4.5vw,19px);flex-shrink:0;}
+.vantagem-text h4{font-size:clamp(.86rem,3vw,.93rem);font-weight:600;margin-bottom:3px}
+.vantagem-text p{font-size:clamp(.75rem,2.5vw,.8rem);color:var(--muted2);line-height:1.55}
+
+/* AREAS */
+.areas-section{background:var(--bg3);position:relative}
+.areas-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,67,.2),transparent)}
+.areas-inner{max-width:480px;margin:0 auto}
+.areas-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2.5vw,12px)}
+.area-card{background:#141414;border:1px solid rgba(255,255,255,.06);border-radius:var(--r);padding:clamp(14px,3.5vw,18px) clamp(12px,3vw,16px);position:relative;overflow:hidden;transition:border-color .3s;}
+.area-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:rgba(212,168,67,.45);border-radius:var(--r) var(--r) 0 0}
+.area-card:hover{border-color:rgba(212,168,67,.25)}
+.area-icon{font-size:1.4rem;margin-bottom:8px}
+.area-name{font-family:'Playfair Display',serif;font-size:clamp(.82rem,2.8vw,.92rem);font-weight:700;color:var(--gold2);margin-bottom:5px;line-height:1.2}
+.area-desc{font-size:clamp(.68rem,2vw,.73rem);color:var(--muted2);line-height:1.5}
+
+/* CAROUSEL */
+.exemplos-section{background:var(--bg2);padding:clamp(40px,7vw,56px) 0 clamp(44px,7vw,60px);overflow:hidden;position:relative;}
+.exemplos-section::before,.exemplos-section::after{content:'';position:absolute;top:0;bottom:0;width:clamp(30px,8vw,60px);z-index:10;pointer-events:none;}
+.exemplos-section::before{left:0;background:linear-gradient(90deg,var(--bg2),transparent)}
+.exemplos-section::after{right:0;background:linear-gradient(-90deg,var(--bg2),transparent)}
+.exemplos-header{text-align:center;padding:0 clamp(14px,4vw,20px);margin-bottom:clamp(20px,4vw,28px)}
+.exemplos-header .section-title span{color:var(--gold)}
+.carousel-outer{position:relative;width:100%;overflow:hidden;cursor:pointer;user-select:none;touch-action:pan-y}
+.carousel-track{display:flex;gap:clamp(8px,2vw,12px);width:max-content;animation:car-scroll 30s linear infinite;will-change:transform;}
+@keyframes car-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.car-item{flex-shrink:0;width:clamp(100px,27vw,130px);aspect-ratio:2/3;border-radius:10px;overflow:hidden;border:1px solid rgba(212,168,67,.15);box-shadow:0 8px 28px rgba(0,0,0,.65);background:#111;position:relative;}
+.car-item img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.85) sepia(.1)}
+.car-item::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.5) 100%);pointer-events:none}
+.pause-hint{text-align:center;margin-top:clamp(10px,2vw,14px);font-size:.68rem;color:var(--muted);letter-spacing:1px}
+.pause-hint.is-paused{color:var(--gold)}
+
+/* CTA SECTION */
+.cta-section{background:var(--bg);text-align:center;padding:clamp(36px,6vw,52px) clamp(16px,5vw,20px)}
+.cta-section .inner{max-width:400px;margin:0 auto}
+.cta-section .cta-btn{margin:0 auto}
+
+/* REVIEWS */
+.reviews-section{background:var(--bg3);text-align:center}
+.reviews-section .inner{max-width:480px;margin:0 auto}
+.stars-big{font-size:1.6rem;margin-bottom:4px;color:var(--gold)}
+.rating-big{font-family:'Playfair Display',serif;font-size:clamp(2rem,8vw,2.8rem);font-weight:900;color:var(--text);line-height:1}
+.rating-sub{font-size:.72rem;color:var(--muted2);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:28px}
+.review-cards{display:flex;flex-direction:column;gap:12px}
+.review-card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--r);padding:clamp(14px,3.5vw,18px) clamp(14px,3.5vw,18px);text-align:left;position:relative;overflow:hidden}
+.review-card::before{content:'';position:absolute;top:0;left:0;width:3px;bottom:0;background:rgba(212,168,67,.4)}
+.review-stars{font-size:.85rem;color:var(--gold);margin-bottom:6px}
+.review-text{font-size:clamp(.78rem,2.5vw,.83rem);color:var(--muted2);line-height:1.6;margin-bottom:8px;font-style:italic}
+.review-name{font-size:.72rem;font-weight:600;color:var(--text)}
+
+/* OFFER */
+.offer-section{background:var(--bg2);text-align:center;position:relative}
+.offer-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,67,.25),transparent)}
+.offer-section .inner{max-width:480px;margin:0 auto}
+.offer-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:420px){.offer-grid{grid-template-columns:1fr 1fr}}
+.offer-card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:clamp(18px,4vw,24px) clamp(14px,3.5vw,20px);position:relative;overflow:hidden;text-align:left;transition:border-color .3s;}
+.offer-card.featured{border-color:rgba(212,168,67,.4);box-shadow:0 0 50px rgba(212,168,67,.07)}
+.offer-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:rgba(255,255,255,.06)}
+.offer-card.featured::before{background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold))}
+.offer-badge{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--goldd));color:#0a0a0a;font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:100px;margin-bottom:12px}
+.offer-name{font-family:'Playfair Display',serif;font-size:clamp(1.1rem,4vw,1.3rem);font-weight:700;margin-bottom:4px}
+.offer-price{font-family:'Playfair Display',serif;font-size:clamp(2rem,8vw,2.5rem);font-weight:900;color:var(--text);line-height:1;margin:10px 0 4px}
+.offer-timer{font-size:.68rem;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:5px}
+.offer-ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.offer-ul li{font-size:clamp(.74rem,2.3vw,.8rem);color:var(--muted2);display:flex;align-items:flex-start;gap:7px;line-height:1.4}
+.offer-ul li::before{content:'✓';color:var(--gold);font-weight:700;flex-shrink:0;font-size:.8rem}
+.offer-btn{display:flex;align-items:center;justify-content:center;width:100%;background:linear-gradient(135deg,var(--gold),var(--goldd));color:#0a0a0a;font-family:'DM Sans',sans-serif;font-size:clamp(.8rem,2.8vw,.87rem);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:clamp(14px,3.5vw,16px);border-radius:10px;min-height:50px;box-shadow:0 6px 24px rgba(212,168,67,.25);animation:cta-pulse 2.6s ease-in-out infinite;touch-action:manipulation;transition:transform .15s;}
+.offer-btn:active{transform:scale(.97)}
+.offer-btn.secondary{background:none;border:1px solid rgba(212,168,67,.3);color:var(--gold);box-shadow:none;animation:none}
+.offer-count{font-size:.68rem;color:var(--muted);margin-top:8px;text-align:center;letter-spacing:.5px}
+
+/* GARANTIA */
+.garantia-section{background:var(--bg);text-align:center}
+.garantia-section .inner{max-width:460px;margin:0 auto}
+.garantia-box{background:var(--bg3);border:1px solid rgba(212,168,67,.2);border-radius:18px;padding:clamp(22px,5vw,30px) clamp(16px,4vw,22px);position:relative;overflow:hidden}
+.garantia-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(212,168,67,.4),transparent)}
+.garantia-icon{font-size:2.8rem;margin-bottom:12px}
+.garantia-title{font-family:'Playfair Display',serif;font-size:clamp(1.1rem,4vw,1.3rem);font-weight:700;margin-bottom:6px}
+.garantia-sub{font-size:clamp(.78rem,2.5vw,.83rem);color:var(--muted2);margin-bottom:20px;line-height:1.6;font-style:italic}
+.garantia-items{display:flex;flex-direction:column;gap:8px;text-align:left;margin-bottom:16px}
+.garantia-item{display:flex;align-items:flex-start;gap:9px;font-size:clamp(.76rem,2.4vw,.82rem);color:var(--muted2)}
+.garantia-item .g-check{color:var(--gold);font-weight:700;flex-shrink:0}
+.garantia-note{font-size:.68rem;color:var(--muted);font-style:italic}
+
+/* FAQ */
+.faq-section{background:var(--bg2)}
+.faq-section .inner{max-width:480px;margin:0 auto}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.05)}
+.faq-q{width:100%;background:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:clamp(.83rem,2.9vw,.9rem);font-weight:600;text-align:left;padding:clamp(16px,3.5vw,18px) 0;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;line-height:1.4;min-height:52px;}
+.faq-arrow{font-size:16px;flex-shrink:0;color:var(--gold);transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.16,1,.3,1)}
+.faq-item.open .faq-a{max-height:260px}
+.faq-a p{font-size:clamp(.77rem,2.5vw,.82rem);color:var(--muted2);line-height:1.7;padding-bottom:18px;font-style:italic}
+.faq-a p strong{color:var(--text);font-style:normal}
+
+/* FOOTER */
+footer{background:var(--bg);padding:clamp(20px,4vw,28px) clamp(16px,4vw,20px) calc(clamp(20px,4vw,28px) + var(--safe-bottom));text-align:center;border-top:1px solid rgba(255,255,255,.04);}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold);margin-bottom:8px;font-weight:700;letter-spacing:2px}
+footer p{font-size:.68rem;color:var(--muted);line-height:1.8;max-width:360px;margin:0 auto}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- TOP BAR -->
+<div class="top-bar" role="banner">
+  🔒 Compra 100% Segura e Protegida
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-lines" aria-hidden="true"></div>
+
+  <div class="secure-tag">🔒 compra protegida</div>
+
+  <h1 class="headline">
+    São mais de <span class="hl-gold">3 Mil Livros</span> na Palma da Sua Mão
+  </h1>
+  <p class="hero-sub">Transforme sua vida com a maior coleção que será a sua chave para o sucesso.</p>
+  <div class="offer-date" id="offerDate">⏳ Oferta válida somente hoje</div>
+
+  <div class="mockup-scene" aria-hidden="true">
+    <div class="fan-wrap" id="fanWrap">
+      <div class="fan-card"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" alt="Audiobook 1" width="184" height="262" fetchpriority="high" decoding="sync"/></div>
+      <div class="fan-card"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" alt="Audiobook 2" width="184" height="262" fetchpriority="high" decoding="sync"/></div>
+      <div class="fan-card"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" alt="Audiobook 3" width="196" height="278" fetchpriority="high" decoding="sync"/></div>
+      <div class="fan-card"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" alt="Audiobook 4" width="184" height="262" fetchpriority="high" decoding="sync"/></div>
+      <div class="fan-card"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" alt="Audiobook 5" width="184" height="262" fetchpriority="high" decoding="sync"/></div>
+    </div>
+    <div class="fan-glow"></div>
+  </div>
+
+  <a href="#oferta" class="cta-btn">🎧 Quero Ver as Ofertas</a>
+  <p class="cta-sub">✅ Acesso imediato · Pagamento único · Leitura offline</p>
+
+  <div class="ticker-x-wrap" aria-hidden="true">
+    <div class="ticker-band ticker-band-1">
+      <div class="ticker-track">
+        <div class="ticker-item"><span class="t-name">+3.000 Audiobooks</span><span class="t-sep">◆</span></div>
+        <div class="ticker-item"><span class="t-name">Entrega Imediata</span><span class="t-sep">◆</span></div>
+        <div class="ticker-item"><span class="t-name">Acesso Vitalício</span><span class="t-sep">◆</span></div>
+        <div class="ticker-item"><span class="t-name">Sem Mensalidade</span><span class="t-sep">◆</span></div>
+        <div class="ticker-item"><span class="t-name">+3.000 Audiobooks</span><span class="t-sep">◆</span></div>
+        <div class="ticker-item"><span class="t-name">Entrega Imediata</span><span class="t-sep">◆</span></div>
+        <div class="ticker-item"><span class="t-name">Acesso Vitalício</span><span class="t-sep">◆</span></div>
+        <div class="ticker-item"><span class="t-name">Sem Mensalidade</span><span class="t-sep">◆</span></div>
+      </div>
+    </div>
+    <div class="ticker-band ticker-band-2">
+      <div class="ticker-track">
+        <div class="ticker-item"><span class="t-name">Pagamento Único</span><span class="t-sep">◆</span></div>
+        <div class="ticker-item"><span class="t-name">Ouça Offline</span><span class="t-sep">◆</span></div>
+        <div class="ticker-item"><span class="t-name">Qualquer Dispositivo</span><span class="t-sep">◆</span></div>
+        <div class="ticker-item"><span class="t-name">Sem Anúncios</span><span class="t-sep">◆</span></div>
+        <div class="ticker-item"><span class="t-name">Pagamento Único</span><span class="t-sep">◆</span></div>
+        <div class="ticker-item"><span class="t-name">Ouça Offline</span><span class="t-sep">◆</span></div>
+        <div class="ticker-item"><span class="t-name">Qualquer Dispositivo</span><span class="t-sep">◆</span></div>
+        <div class="ticker-item"><span class="t-name">Sem Anúncios</span><span class="t-sep">◆</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<div class="social-proof">
+  <div class="sp-inner">
+    <div class="sp-item"><span class="sp-num">⭐ 4,9</span><span class="sp-label">Avaliação</span></div>
+    <div class="sp-divider"></div>
+    <div class="sp-item"><span class="sp-num">16.297</span><span class="sp-label">Avaliações</span></div>
+    <div class="sp-divider"></div>
+    <div class="sp-item"><span class="sp-num">+3.000</span><span class="sp-label">Audiobooks</span></div>
+    <div class="sp-divider"></div>
+    <div class="sp-item"><span class="sp-num">⚡ Imediato</span><span class="sp-label">Acesso</span></div>
+  </div>
+</div>
+
+<!-- VANTAGENS -->
+<section class="vantagens-section">
+  <div class="inner">
+    <p class="section-label">✨ vantagens</p>
+    <h2 class="section-title">Tudo que você recebe<br>ao garantir hoje</h2>
+    <p class="section-sub">Ouça sem anúncios, sem interrupções e direto do celular.</p>
+    <div class="vantagem-item">
+      <div class="vantagem-icon">💰</div>
+      <div class="vantagem-text"><h4>Pague somente uma vez</h4><p>Acesso vitalício com pagamento único. Sem mensalidade, sem renovação, sem prazo de expiração.</p></div>
+    </div>
+    <div class="vantagem-item">
+      <div class="vantagem-icon">🌍</div>
+      <div class="vantagem-text"><h4>Ouça de onde quiser</h4><p>No celular, tablet ou computador. Compatível com Android e iPhone. Sem restrição de dispositivo.</p></div>
+    </div>
+    <div class="vantagem-item">
+      <div class="vantagem-icon">⚡</div>
+      <div class="vantagem-text"><h4>Receba imediatamente</h4><p>Assim que o pagamento for confirmado, o acesso chega automático no seu e-mail e WhatsApp.</p></div>
+    </div>
+    <div class="vantagem-item">
+      <div class="vantagem-icon">📶</div>
+      <div class="vantagem-text"><h4>Ouça sem internet</h4><p>Baixe os áudios e livros e acesse offline para sempre. Ideal para viagens e lugares sem sinal.</p></div>
+    </div>
+    <div class="vantagem-item">
+      <div class="vantagem-icon">🚫</div>
+      <div class="vantagem-text"><h4>Zero anúncios e interrupções</h4><p>Experiência limpa e focada. Nenhum anúncio, nenhuma pausa forçada. Só conteúdo de valor.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section class="areas-section">
+  <div class="areas-inner">
+    <p class="section-label" style="text-align:center">📚 categorias</p>
+    <h2 class="section-title" style="text-align:center;margin-bottom:8px">Por que escolher<br>nossa coleção?</h2>
+    <p class="section-sub" style="text-align:center;margin-bottom:28px">Áreas que mais transformam a vida pessoal e profissional.</p>
+    <div class="areas-grid">
+      <div class="area-card">
+        <div class="area-icon">💼</div>
+        <div class="area-name">Finanças e Negócios</div>
+        <div class="area-desc">Estratégias financeiras para construir liberdade com negócios prósperos.</div>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">🧠</div>
+        <div class="area-name">Desenvolvimento Pessoal</div>
+        <div class="area-desc">Mude sua mentalidade e conquiste habilidades que levam ao sucesso.</div>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">🏆</div>
+        <div class="area-name">Liderança e Gestão</div>
+        <div class="area-desc">Domine técnicas e destaque-se em qualquer área de atuação.</div>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">⏱️</div>
+        <div class="area-name">Produtividade e Eficiência</div>
+        <div class="area-desc">Organize seu tempo e alcance resultados maiores todos os dias.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAROUSEL -->
+<section class="exemplos-section" id="exemplos">
+  <div class="exemplos-header">
+    <p class="section-label">👁️ prévia da coleção</p>
+    <h2 class="section-title">Conheça alguns <span>livros</span></h2>
+    <p style="font-size:clamp(.72rem,2.4vw,.8rem);color:var(--muted);margin-top:4px">Clássicos e best-sellers inclusos na coleção completa · Toque para pausar</p>
+  </div>
+  <div class="carousel-outer" id="carouselOuter">
+    <div class="carousel-track" id="carTrack">
+      <!-- 14 itens × 2 para loop contínuo -->
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <!-- duplicados para loop -->
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+      <div class="car-item"><img src="https://metodotripe.shop/wp-content/uploads/2026/04/shopping.webp" loading="lazy" decoding="async" width="130" height="195" alt="Livro"/></div>
+    </div>
+  </div>
+  <p class="pause-hint" id="pauseHint">▶ toque para pausar</p>
+</section>
+
+<!-- CTA intermediário -->
+<section class="cta-section">
+  <div class="inner">
+    <p class="section-label" style="text-align:center">⚡ oferta especial</p>
+    <h2 class="section-title" style="text-align:center;margin-bottom:20px">Quero Ver as Ofertas</h2>
+    <a href="#oferta" class="cta-btn">🎧 Ver Pacotes e Preços</a>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <div class="inner">
+    <p class="section-label">💬 depoimentos</p>
+    <h2 class="section-title" style="margin-bottom:4px">Veja o que nossos<br>clientes dizem</h2>
+    <div class="stars-big">★★★★★</div>
+    <div class="rating-big">4,9/5</div>
+    <p class="rating-sub">16.297 avaliações verificadas</p>
+    <div class="review-cards">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Melhor investimento que fiz esse ano. Ouço no trânsito, na academia, em todo lugar. Já terminei 12 livros esse mês!"</p>
+        <div class="review-name">— Lucas Pereira</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Recebi tudo no e-mail na hora. A organização é incrível, os títulos são exatamente o que eu precisava para minha carreira."</p>
+        <div class="review-name">— Guilherme Souza</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Títulos que eu procurava há meses, todos reunidos num lugar só. Já recomendei para minha equipe inteira. Vale muito!"</p>
+        <div class="review-name">— Rafael Oliveira</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="offer-section" id="oferta">
+  <div class="inner">
+    <p class="section-label">⏳ oferta por tempo limitado</p>
+    <h2 class="section-title" style="margin-bottom:6px">Escolha sua<br>Oferta Especial</h2>
+    <p class="section-sub">Biblioteca digital completa para transformar sua vida pessoal e profissional.</p>
+    <div class="offer-grid">
+
+      <!-- CARD PREMIUM (destaque) -->
+      <div class="offer-card featured">
+        <div class="offer-badge">⭐ Mais Vendido</div>
+        <div class="offer-name">Pacote Premium+</div>
+        <div class="offer-price">R$ 17,90</div>
+        <div class="offer-timer" id="timerEl">⏱ Oferta expira em: <span id="countdown">08:52</span></div>
+        <ul class="offer-ul">
+          <li>+3.500 livros e audiobooks</li>
+          <li>Desenvolvimento pessoal, negócios, liderança e produtividade</li>
+          <li>200 áudios adicionados por mês</li>
+          <li>200 novos livros digitais todo mês</li>
+          <li>7 coleções exclusivas organizadas</li>
+          <li>Entrega automática no e-mail</li>
+          <li>Acesso vitalício</li>
+          <li>Suporte por WhatsApp</li>
+          <li>Garantia de 7 dias</li>
+        </ul>
+        <!-- ⬇️ SUBSTITUA O HREF PELO SEU LINK DE CHECKOUT -->
+        <a href="LINK_CHECKOUT_PREMIUM" class="offer-btn">🎧 Quero o Pacote Premium+</a>
+        <p class="offer-count">+935 pessoas já escolheram este pacote</p>
+      </div>
+
+      <!-- CARD BÁSICO -->
+      <div class="offer-card">
+        <div class="offer-name" style="margin-top:4px">Pacote Básico</div>
+        <div class="offer-price">R$ 10,00</div>
+        <ul class="offer-ul" style="margin-top:14px">
+          <li>Acesso a +250 audiobooks</li>
+          <li>Entrega automática no e-mail</li>
+          <li>Acesso vitalício</li>
+          <li>Suporte por WhatsApp</li>
+          <li>Garantia de 7 dias</li>
+        </ul>
+        <!-- ⬇️ SUBSTITUA O HREF PELO SEU LINK DE CHECKOUT -->
+        <a href="LINK_CHECKOUT_BASICO" class="offer-btn secondary">Quero o Pacote Básico</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="garantia-section">
+  <div class="inner">
+    <p class="section-label" style="text-align:center">🛡️ sem risco</p>
+    <h2 class="section-title" style="text-align:center;margin-bottom:20px">Garantia incondicional<br>de 7 dias</h2>
+    <div class="garantia-box">
+      <div class="garantia-icon">🛡️</div>
+      <div class="garantia-title">Se não gostar, devolvemos 100%</div>
+      <p class="garantia-sub">Sem burocracia. Pediu dentro do prazo, reembolsamos na hora.</p>
+      <div class="garantia-items">
+        <div class="garantia-item"><span class="g-check">✓</span> Risco zero: teste o pacote por 7 dias completos.</div>
+        <div class="garantia-item"><span class="g-check">✓</span> Reembolso total: devolução integral do valor pago.</div>
+        <div class="garantia-item"><span class="g-check">✓</span> Sem perguntas: pediu dentro do prazo, reembolsamos.</div>
+      </div>
+      <p class="garantia-note">*Garantia válida por 7 dias após a confirmação do pagamento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="inner">
+    <p class="section-label">❓ dúvidas frequentes</p>
+    <h2 class="section-title">Perguntas &<br><em style="color:var(--gold)">Respostas</em></h2>
+    <p class="section-sub">Tudo o que você precisa saber antes de garantir o seu acesso.</p>
+    <div class="faq-item"><button class="faq-q">Como recebo os audiobooks?<span class="faq-arrow">▾</span></button><div class="faq-a"><p>Você recebe <strong>automaticamente no e-mail e WhatsApp</strong> logo após o pagamento. Sem espera, sem intermediários.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Preciso pagar assinatura?<span class="faq-arrow">▾</span></button><div class="faq-a"><p><strong>Não.</strong> Você faz um único pagamento e o acesso é vitalício, para sempre. Sem mensalidade, sem renovação.</p></div></div>
+    <div class="faq-item"><button class="faq-q">O conteúdo é indicado para iniciantes?<span class="faq-arrow">▾</span></button><div class="faq-a"><p>Sim. Há materiais para <strong>iniciantes e avançados</strong> em todas as categorias. A coleção foi pensada para atender todos os níveis.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Posso baixar para ouvir offline?<span class="faq-arrow">▾</span></button><div class="faq-a"><p><strong>Sim.</strong> Você pode baixar livros e áudios para ouvir e ler sem internet no seu celular ou tablet. Sem precisar de conexão.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Quantos dispositivos posso usar?<span class="faq-arrow">▾</span></button><div class="faq-a"><p>Você pode acessar o drive em até <strong>3 dispositivos diferentes</strong> simultaneamente. Android, iPhone, tablet ou computador.</p></div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">LP Books</div>
+  <p>© 2026 LP Books — Todos os direitos reservados · Política de privacidade</p>
+</footer>
+
+<script>
+// Data dinâmica
+(function(){
+  var d=new Date();
+  var dias=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+  var meses=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  var el=document.getElementById('offerDate');
+  if(el)el.textContent='⏳ Oferta válida somente hoje, '+dias[d.getDay()]+', '+d.getDate().toString().padStart(2,'0')+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear();
+})();
+
+// Countdown
+(function(){
+  var el=document.getElementById('countdown');
+  if(!el)return;
+  var end=Date.now()+((8*60+52)*1000);
+  function tick(){
+    var rem=Math.max(0,end-Date.now());
+    var m=Math.floor(rem/60000);
+    var s=Math.floor((rem%60000)/1000);
+    el.textContent=m+':'+s.toString().padStart(2,'0');
+    if(rem>0)setTimeout(tick,1000);
+  }
+  tick();
+})();
+
+// Fan
+function initFan(){
+  var cards=document.querySelectorAll('.fan-card');
+  requestAnimationFrame(function(){setTimeout(function(){cards.forEach(function(c){c.classList.add('animate');});},60);});
+}
+
+// Carousel
+function initCarousel(){
+  var outer=document.getElementById('carouselOuter');
+  var track=document.getElementById('carTrack');
+  var hint=document.getElementById('pauseHint');
+  if(!outer||!track)return;
+  var paused=false;
+  outer.addEventListener('click',function(){
+    paused=!paused;
+    track.style.animationPlayState=paused?'paused':'running';
+    hint.textContent=paused?'⏸ pausado · toque para continuar':'▶ toque para pausar';
+    hint.classList.toggle('is-paused',paused);
+  },{passive:true});
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){track.style.animationPlayState='paused';}
+    else if(!paused){track.style.animationPlayState='running';}
+  });
+}
+
+// FAQ
+function initFaq(){
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.closest('.faq-item');
+      var isOpen=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');});
+      if(!isOpen)item.classList.add('open');
+    },{passive:true});
+  });
+}
+
+// Smooth anchors
+function initAnchors(){
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+    });
+  });
+}
+
+if('requestIdleCallback'in window){
+  requestIdleCallback(function(){initFan();initCarousel();initFaq();initAnchors();},{timeout:2000});
+}else{
+  window.addEventListener('load',function(){setTimeout(function(){initFan();initCarousel();initFaq();initAnchors();},100);});
+}
+</script>
+</body>
+</html>
